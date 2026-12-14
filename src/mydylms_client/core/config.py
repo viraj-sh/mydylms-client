@@ -2,7 +2,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="MYDY_", env_file=".env", env_file_encoding="utf8", env_ignore_empty=True, extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="MYDY_",
+        env_file=".env",
+        env_file_encoding="utf8",
+        env_ignore_empty=True,
+        extra="ignore",
+    )
     # External API
     base_url: str = "https://mydy.dypatil.edu"
 

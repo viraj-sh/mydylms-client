@@ -1,6 +1,7 @@
 from contextlib import AsyncExitStack
 
 from mydylms_client.core import lifecycle
+from mydylms_client.core.auth import AuthService
 from mydylms_client.core.config import Settings
 from mydylms_client.core.errors import AppNotStarted
 from mydylms_client.core.system import SystemService
@@ -12,13 +13,20 @@ class App:
         self._stack = AsyncExitStack()
         self._started = False
 
-        self._system : SystemService | None = None
+        self._system: SystemService | None = None
+        self._auth: AuthService | None = None
 
     @property
     def system(self) -> SystemService:
         if not self._started or self._system is None:
-                raise AppNotStarted("App not started")
+            raise AppNotStarted("App not started")
         return self._system
+
+    @property
+    def auth(self) -> AuthService:
+        if not self._started or self._auth is None:
+            raise AppNotStarted("App not started")
+        return self._auth
 
     async def start(self) -> App:
         if self._started:
@@ -32,12 +40,12 @@ class App:
 
         self._http = res.http
         self._started = True
+
         self._system = SystemService(res.http, self._started)
+        self._auth = AuthService(res.http)
         return self
 
     async def close(self) -> None:
         if self._started:
             self._started = False
             await self._stack.aclose()
-
-    

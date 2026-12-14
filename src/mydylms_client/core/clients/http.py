@@ -37,13 +37,12 @@ class NullCookieJar(http.cookiejar.CookieJar):
         pass
 
 
-
 class HTTPClient:
     def __init__(self, config: Settings) -> None:
         self._config = config
         self._client: httpx.AsyncClient | None = None
 
-    @property 
+    @property
     def is_started(self) -> bool:
         return self._client is not None
 
@@ -66,10 +65,9 @@ class HTTPClient:
             limits=httpx.Limits(
                 max_connections=self._config.http_max_connections,
                 max_keepalive_connections=self._config.http_max_keepalive,
-                keepalive_expiry = self._config.http_keepalive_expiry
+                keepalive_expiry=self._config.http_keepalive_expiry,
             ),
-            follow_redirects=True
-            
+            follow_redirects=True,
         )
 
     async def close(self) -> None:
@@ -78,7 +76,9 @@ class HTTPClient:
         await self._client.aclose()
         self._client = None
 
-    async def _send(self, client: httpx.AsyncClient, method: str, url: str, **kwargs) -> httpx.Response:
+    async def _send(
+        self, client: httpx.AsyncClient, method: str, url: str, **kwargs
+    ) -> httpx.Response:
         try:
             return await client.request(method, url, **kwargs)
         except httpx.TimeoutException as exc:
@@ -108,7 +108,7 @@ class HTTPClient:
             final = attempt >= max_attempts
             try:
                 response = await self._send(client, method, url, **kwargs)
-            except (ExternalTimeout, ExternalUnavailable):
+            except ExternalTimeout, ExternalUnavailable:
                 if final:
                     raise
                 delay = _backoff(attempt)

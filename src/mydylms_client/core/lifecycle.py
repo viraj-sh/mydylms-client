@@ -9,6 +9,7 @@ from mydylms_client.core.config import Settings
 class Resources:
     http: HTTPClient
 
+
 async def start(config: Settings, stack: AsyncExitStack) -> Resources:
     http = HTTPClient(config)
     await http.start()
