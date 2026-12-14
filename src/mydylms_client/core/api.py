@@ -1,0 +1,43 @@
+from contextlib import AsyncExitStack
+
+from mydylms_client.core import lifecycle
+from mydylms_client.core.config import Settings
+from mydylms_client.core.errors import AppNotStarted
+from mydylms_client.core.system import SystemService
+
+
+class App:
+    def __init__(self, config: Settings | None = None) -> None:
+        self.config = config or Settings()
+        self._stack = AsyncExitStack()
+        self._started = False
+
+        self._system : SystemService | None = None
+
+    @property
+    def system(self) -> SystemService:
+        if not self._started or self._system is None:
+                raise AppNotStarted("App not started")
+        return self._system
+
+    async def start(self) -> App:
+        if self._started:
+            return self
+        else:
+            try:
+                res = await lifecycle.start(self.config, self._stack)
+            except BaseException:
+                await self._stack.aclose()
+                raise
+
+        self._http = res.http
+        self._started = True
+        self._system = SystemService(res.http, self._started)
+        return self
+
+    async def close(self) -> None:
+        if self._started:
+            self._started = False
+            await self._stack.aclose()
+
+    
