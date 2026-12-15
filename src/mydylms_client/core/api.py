@@ -5,7 +5,7 @@ from mydylms_client.core.auth import AuthService
 from mydylms_client.core.config import Settings
 from mydylms_client.core.errors import AppNotStarted
 from mydylms_client.core.system import SystemService
-from mydylms_client.core.user.service import UserService
+from mydylms_client.core.user import UserService
 
 
 class App:

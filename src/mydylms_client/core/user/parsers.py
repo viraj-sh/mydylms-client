@@ -3,9 +3,10 @@ import re
 import httpx
 
 from mydylms_client.core.errors import InvalidResponse
-from mydylms_client.core.user.schema import Keys
+from mydylms_client.core.user.schema import Keys, OldProfile
 
 KEY_PATTERN = re.compile(r"[a-fA-F0-9]{32}")
+PROFILE_SPAN = re.compile(r'<span\s+class=["\']profile_td2["\']>([^<]*)</span>')
 
 
 def parse_keys(response: httpx.Response) -> Keys:
@@ -19,3 +20,12 @@ def parse_keys(response: httpx.Response) -> Keys:
             service_key=key[2],
         )
     raise InvalidResponse("keys: no security keys found")
+
+
+def parse_old_profile(response: httpx.Response) -> OldProfile:
+    values = [v.strip() for v in PROFILE_SPAN.findall(response.text)]
+    fields = list(OldProfile.model_fields)[: len(values)]
+
+    if any(values[: len(fields)]):
+        return OldProfile(**dict(zip(fields, values)))
+    raise InvalidResponse("old profile: no profile data found")
