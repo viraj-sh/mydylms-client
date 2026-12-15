@@ -1,6 +1,7 @@
 from contextlib import AsyncExitStack
 
 from mydylms_client.core import lifecycle
+from mydylms_client.core.annoucement import AnnouncementService
 from mydylms_client.core.attendance import AttendanceService
 from mydylms_client.core.auth import AuthService
 from mydylms_client.core.calendar import CalendarService
@@ -21,6 +22,7 @@ class App:
         self._user: UserService | None = None
         self._calendar: CalendarService
         self._attendance: AttendanceService | None = None
+        self._announcement: AnnouncementService | None = None
 
     @property
     def system(self) -> SystemService:
@@ -52,6 +54,12 @@ class App:
             raise AppNotStarted("App not started")
         return self._attendance
 
+    @property
+    def announcement(self) -> AnnouncementService:
+        if not self._started or self._announcement is None:
+            raise AppNotStarted("App not started")
+        return self._announcement
+
     async def start(self) -> App:
         if self._started:
             return self
@@ -70,6 +78,7 @@ class App:
         self._user = UserService(res.http)
         self._calendar = CalendarService(res.http)
         self._attendance = AttendanceService(res.http)
+        self._announcement = AnnouncementService(res.http)
         return self
 
     async def close(self) -> None:
