@@ -11,6 +11,7 @@ from mydylms_client.core.errors import (
     AppNotStarted,
     ExternalTimeout,
     ExternalUnavailable,
+    InvalidResponse,
     RateLimited,
 )
 
@@ -121,3 +122,12 @@ class HTTPClient:
                     return response
                 delay = _backoff(attempt, response)
             await asyncio.sleep(delay)
+
+
+def read_json(response: httpx.Response) -> Any:
+    try:
+        return response.json()
+    except ValueError as exc:
+        raise InvalidResponse(
+            f"Response was not JSON (HTTP {response.status_code})"
+        ) from exc

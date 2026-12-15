@@ -26,3 +26,18 @@ class OldProfile(BaseModel):
     pmob_no: str | None = Field(None)
     femail_id: str | None = Field(None)
     address: str | None = Field(None)
+
+
+class Profile(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    firstname: str | None = Field(None)
+    lastname: str | None = Field(None)
+    rollid: str | None = Field(None)
+    dob: str | None = Field(None)
+    city: str | None = Field(None)
+    fathername: str | None = Field(None)
+    mothername: str | None = Field(None)
+    phonenumber: str | None = Field(None)
+    town: str | None = Field(None)
+    email: str | None = Field(None)
