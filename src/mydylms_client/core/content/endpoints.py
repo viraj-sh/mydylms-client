@@ -1,7 +1,7 @@
 import httpx
 
 from mydylms_client.core.clients import HTTPClient
-from mydylms_client.core.content.constants import SEM_PATH
+from mydylms_client.core.content.constants import COURSE_PATH, SEM_PATH
 
 
 async def sem(http: HTTPClient, *, user_id: str, wstoken: str) -> httpx.Response:
@@ -12,6 +12,19 @@ async def sem(http: HTTPClient, *, user_id: str, wstoken: str) -> httpx.Response
             "wstoken": wstoken,
             "moodlewsrestformat": "json",
             "wsfunction": "local_user_courses_custom",
+            "userid": user_id,
+        },
+    )
+
+
+async def course(http: HTTPClient, *, user_id: str, wstoken: str) -> httpx.Response:
+    return await http.request(
+        "GET",
+        COURSE_PATH,
+        params={
+            "wstoken": wstoken,
+            "moodlewsrestformat": "json",
+            "wsfunction": "core_enrol_get_users_courses",
             "userid": user_id,
         },
     )
