@@ -23,9 +23,7 @@ async def old_profile(http: HTTPClient, *, user_id: str, token: str) -> httpx.Re
     )
 
 
-async def profile(
-    http: HTTPClient, *, wstoken: str, user_id: str, token: str
-) -> httpx.Response:
+async def profile(http: HTTPClient, *, wstoken: str, user_id: str) -> httpx.Response:
     return await http.request(
         "GET",
         PROFILE_PATH,
@@ -35,5 +33,4 @@ async def profile(
             "wsfunction": "local_user_details_custom",
             "userid": user_id,
         },
-        headers={"Cookie": f"MoodleSession={token}"},
     )

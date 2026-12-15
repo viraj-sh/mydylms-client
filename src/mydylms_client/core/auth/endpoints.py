@@ -1,6 +1,6 @@
 import httpx
 
-from mydylms_client.core.auth.constants import LOGIN_PATH
+from mydylms_client.core.auth.constants import LOGIN_PATH, LOGOUT_PATH
 from mydylms_client.core.clients import HTTPClient
 
 
@@ -34,3 +34,13 @@ async def login(
         cookies.update(response.cookies)
 
     return response, cookies
+
+
+async def logout(http: HTTPClient, *, session_key: str, token: str) -> httpx.Response:
+    return await http.request(
+        "GET",
+        LOGOUT_PATH,
+        params={"sesskey": session_key},
+        headers={"Cookie": f"MoodleSession={token}"},
+        follow_redirects=False,
+    )

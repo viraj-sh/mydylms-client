@@ -20,8 +20,6 @@ class UserService:
         response = await old_profile(self._http, user_id=user_id, token=token)
         return parse_old_profile(response)
 
-    async def profile(self, *, wstoken: str, user_id: str, token: str) -> Profile:
-        response = await profile(
-            self._http, wstoken=wstoken, user_id=user_id, token=token
-        )
+    async def profile(self, *, wstoken: str, user_id: str) -> Profile:
+        response = await profile(self._http, wstoken=wstoken, user_id=user_id)
         return parse_profile(response)
