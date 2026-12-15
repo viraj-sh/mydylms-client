@@ -2,7 +2,7 @@ import re
 
 import httpx
 
-from mydylms_client.core.auth.schemas import Login
+from mydylms_client.core.auth.schema import Login
 from mydylms_client.core.errors import InvalidResponse
 
 

@@ -1,6 +1,6 @@
 from mydylms_client.core.auth.endpoints import login, logout
 from mydylms_client.core.auth.parsers import parse_login
-from mydylms_client.core.auth.schemas import Login
+from mydylms_client.core.auth.schema import Login
 from mydylms_client.core.clients import HTTPClient
 
 
