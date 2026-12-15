@@ -1,0 +1,33 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from mydylms_client import __version__
+from mydylms_client.core import App, Settings
+from mydylms_client.interfaces.api.errors import register_exception_handlers
+from mydylms_client.interfaces.api.routes import system_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    core = App(Settings())
+    await core.start()
+    app.state.core = core
+    try:
+        yield
+    finally:
+        await core.close()
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="mydylms-client", version=__version__, lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
+    )
+    register_exception_handlers(app)
+    app.include_router(system_router, prefix="/api", tags=["system"])
+    return app
+
+
+app = create_app()

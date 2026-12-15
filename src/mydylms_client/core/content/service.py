@@ -20,5 +20,4 @@ class ContentService:
         response = await docs(
             self._http, course_id=course_id, wstoken=wstoken, token=token
         )
-        print(response.json())
         return parse_docs(response)
