@@ -13,6 +13,21 @@ async def announcement(
         params={
             "wstoken": wstoken,
             "moodlewsrestformat": "json",
+            "wsfunction": "local_user_announcements_custom",
+            "userid": user_id,
+        },
+    )
+
+
+async def all_announcement(
+    http: HTTPClient, *, user_id: str, wstoken: str
+) -> httpx.Response:
+    return await http.request(
+        "GET",
+        ANNOUCEMENT_PATH,
+        params={
+            "wstoken": wstoken,
+            "moodlewsrestformat": "json",
             "wsfunction": "local_user_announcementsall_custom",
             "userid": user_id,
         },
