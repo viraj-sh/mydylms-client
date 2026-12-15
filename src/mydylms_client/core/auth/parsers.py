@@ -21,10 +21,8 @@ def parse_login(response: httpx.Response, cookies: dict[str, str]) -> Login:
             if (m := re.search(r'sesskey["\'=:\s>]+([a-zA-Z0-9]{8,})', response.text))
             else None
         )
-        session_token = cookies.get("MoodleSession")
+        token = cookies.get("MoodleSession")
 
-        if user_id is not None and sesskey is not None and session_token is not None:
-            return Login(
-                user_id=user_id, session_key=sesskey, session_token=session_token
-            )
+        if user_id is not None and sesskey is not None and token is not None:
+            return Login(user_id=user_id, session_key=sesskey, token=token)
     raise InvalidResponse("login: invalid username or password")

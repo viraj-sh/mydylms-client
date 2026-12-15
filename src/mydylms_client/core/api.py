@@ -5,6 +5,7 @@ from mydylms_client.core.auth import AuthService
 from mydylms_client.core.config import Settings
 from mydylms_client.core.errors import AppNotStarted
 from mydylms_client.core.system import SystemService
+from mydylms_client.core.user.service import UserService
 
 
 class App:
@@ -15,6 +16,7 @@ class App:
 
         self._system: SystemService | None = None
         self._auth: AuthService | None = None
+        self._user: UserService | None = None
 
     @property
     def system(self) -> SystemService:
@@ -27,6 +29,12 @@ class App:
         if not self._started or self._auth is None:
             raise AppNotStarted("App not started")
         return self._auth
+
+    @property
+    def user(self) -> UserService:
+        if not self._started or self._user is None:
+            raise AppNotStarted("App not started")
+        return self._user
 
     async def start(self) -> App:
         if self._started:
@@ -43,6 +51,7 @@ class App:
 
         self._system = SystemService(res.http, self._started)
         self._auth = AuthService(res.http)
+        self._user = UserService(res.http)
         return self
 
     async def close(self) -> None:
