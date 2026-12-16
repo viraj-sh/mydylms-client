@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from mydylms_client import __version__
 from mydylms_client.core import App, Settings
 from mydylms_client.interfaces.api.errors import register_exception_handlers
-from mydylms_client.interfaces.api.routes import system_router
+from mydylms_client.interfaces.api.routes import auth_router, system_router
 
 
 @asynccontextmanager
@@ -27,6 +27,7 @@ def create_app() -> FastAPI:
     )
     register_exception_handlers(app)
     app.include_router(system_router, prefix="/api", tags=["system"])
+    app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
     return app
 
 
