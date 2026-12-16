@@ -53,6 +53,7 @@ async def logout(
     token: str | None = Cookie(default=None),
     session_key: str | None = Cookie(default=None),
 ) -> LogoutResponse:
+    """Log out the user and clear auth cookies."""
     if token is not None and session_key is not None:
         await app.auth.logout(token=token, session_key=session_key)
     for name in (
