@@ -30,9 +30,7 @@ async def course(http: HTTPClient, *, user_id: str, wstoken: str) -> httpx.Respo
     )
 
 
-async def docs(
-    http: HTTPClient, *, course_id: str, wstoken: str, token: str
-) -> httpx.Response:
+async def docs(http: HTTPClient, *, course_id: str, wstoken: str) -> httpx.Response:
     return await http.request(
         "GET",
         DOCS_PATH,
@@ -42,5 +40,4 @@ async def docs(
             "wsfunction": "core_course_get_contents",
             "courseid": course_id,
         },
-        headers={"Cookie": f"MoodleSession={token}"},
     )

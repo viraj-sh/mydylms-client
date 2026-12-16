@@ -16,8 +16,6 @@ class ContentService:
         response = await course(self._http, user_id=user_id, wstoken=wstoken)
         return parse_course(response)
 
-    async def docs(self, *, course_id: str, wstoken: str, token: str) -> list[Docs]:
-        response = await docs(
-            self._http, course_id=course_id, wstoken=wstoken, token=token
-        )
+    async def docs(self, *, course_id: str, wstoken: str) -> list[Docs]:
+        response = await docs(self._http, course_id=course_id, wstoken=wstoken)
         return parse_docs(response)
