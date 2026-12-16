@@ -8,6 +8,14 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class LoginResponse(BaseModel):
+class Message(BaseModel):
     model_config = ConfigDict(frozen=True)
     message: str
+
+
+class LoginResponse(Message):
+    model_config = ConfigDict(frozen=True)
+
+
+class LogoutResponse(Message):
+    model_config = ConfigDict(frozen=True)

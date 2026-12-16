@@ -3,7 +3,11 @@ from fastapi import APIRouter, Cookie, Depends, Response
 from mydylms_client.core import App
 from mydylms_client.core.errors import InvalidResponse
 from mydylms_client.interfaces.api.deps import get_app
-from mydylms_client.interfaces.api.schema import LoginRequest, LoginResponse
+from mydylms_client.interfaces.api.schema import (
+    LoginRequest,
+    LoginResponse,
+    LogoutResponse,
+)
 
 router = APIRouter()
 
@@ -16,7 +20,6 @@ async def login(
     features_service_key: str | None = Cookie(default=None),
 ) -> LoginResponse:
     """Authenticate using a email and password, returning token and keys."""
-    print("Cookie:", repr(features_service_key))
     if features_service_key is not None:
         raise InvalidResponse("login: user already loggedin")
     login_response = await app.auth.login(
@@ -41,3 +44,31 @@ async def login(
     raise InvalidResponse(
         "login: username or password is invalid or failed to fetch keys"
     )
+
+
+@router.get("/logout", response_model=LogoutResponse)
+async def logout(
+    response: Response,
+    app: App = Depends(get_app),
+    token: str | None = Cookie(default=None),
+    session_key: str | None = Cookie(default=None),
+) -> LogoutResponse:
+    if token is not None and session_key is not None:
+        await app.auth.logout(token=token, session_key=session_key)
+    for name in (
+        "token",
+        "session_key",
+        "user_id",
+        "web_service_key",
+        "features_service_key",
+        "service_key",
+    ):
+        response.delete_cookie(
+            key=name,
+            httponly=True,
+            secure=True,
+            samesite="lax",
+            path="/",
+        )
+
+    return LogoutResponse(message="logout successful")
