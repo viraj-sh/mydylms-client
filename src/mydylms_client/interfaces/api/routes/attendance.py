@@ -14,6 +14,7 @@ async def fetch_attendance(
     features_service_key: str | None = Cookie(default=None),
     user_id: str | None = Cookie(default=None),
 ) -> list[Attendance]:
+    """Return attendance records for the user."""
     if features_service_key is not None and user_id is not None:
         return await app.attendance.attendance(
             user_id=user_id, wstoken=features_service_key
