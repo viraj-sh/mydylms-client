@@ -7,6 +7,7 @@ from mydylms_client import __version__
 from mydylms_client.core import App, Settings
 from mydylms_client.interfaces.api.errors import register_exception_handlers
 from mydylms_client.interfaces.api.routes import (
+    ann_router,
     attendance_router,
     auth_router,
     content_router,
@@ -37,6 +38,7 @@ def create_app() -> FastAPI:
     app.include_router(user_router, prefix="/api/user", tags=["user"])
     app.include_router(attendance_router, prefix="/api", tags=["attendance"])
     app.include_router(content_router, prefix="/api/content", tags=["content"])
+    app.include_router(ann_router, prefix="/api", tags=["announcement"])
     return app
 
 

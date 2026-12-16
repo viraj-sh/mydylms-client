@@ -14,6 +14,7 @@ async def fetch_current_course(
     user_id: str | None = Cookie(default=None),
     features_service_key: str | None = Cookie(default=None),
 ) -> list[Sem]:
+    """Return the current semester courses for the user."""
     if user_id is not None and features_service_key is not None:
         return await app.content.sem(user_id=user_id, wstoken=features_service_key)
     raise InvalidResponse("current_course: invalid user id or key")
@@ -25,6 +26,7 @@ async def fetch_course(
     user_id: str | None = Cookie(default=None),
     features_service_key: str | None = Cookie(default=None),
 ) -> list[Course]:
+    """Return all courses for the user."""
     if user_id is not None and features_service_key is not None:
         return await app.content.course(user_id=user_id, wstoken=features_service_key)
     raise InvalidResponse("course: invalid user_id or key")
@@ -36,6 +38,7 @@ async def fetch_docs(
     app: App = Depends(get_app),
     features_service_key: str | None = Cookie(default=None),
 ) -> list[Docs]:
+    """Return documents for the specified course."""
     if features_service_key is not None:
         return await app.content.docs(course_id=course_id, wstoken=features_service_key)
     raise InvalidResponse("docs: invalid user_id or key")

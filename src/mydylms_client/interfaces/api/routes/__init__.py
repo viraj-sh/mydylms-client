@@ -1,3 +1,4 @@
+from mydylms_client.interfaces.api.routes.announcement import router as ann_router
 from mydylms_client.interfaces.api.routes.attendance import router as attendance_router
 from mydylms_client.interfaces.api.routes.auth import router as auth_router
 from mydylms_client.interfaces.api.routes.content import router as content_router
